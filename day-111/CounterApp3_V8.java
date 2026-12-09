@@ -41,14 +41,18 @@ public class CounterApp3 extends Application {
     static final ArrayList<Integer> arrayRandomNums = new ArrayList<>();
     static int indiceRandom =-1;
     static   Label labelText = new Label("Total = "+ total);
-    public int getTotal()
+    public void sumTotal()
     {
         if(arrayRandomNums.isEmpty())
         {
-            return 0;
+            total = 0;
+        }else
+        {
+            total = 0;
+            for (int item : arrayRandomNums){
+                total +=item;
+            }
         }
-        for (int item : arrayRandomNums) total +=item;
-        return total;
     }
     public int getRandomNumber()
     {
@@ -168,7 +172,10 @@ public class CounterApp3 extends Application {
             if(!listViewVbox.getItems().isEmpty())
             {
                 listViewVbox.getItems().removeLast();
-                indiceRandom = -1;
+                arrayRandomNums.removeLast();
+                indiceRandom -= 1;
+                sumTotal();
+                labelText.setText("Total = "+ total);
             }
         });
         buttonAdd.setOnAction((ActionEvent event) -> {
